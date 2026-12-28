@@ -26,9 +26,7 @@ import { DefaultUrlValueValidatorFactory } from "../routing/url-value-validator/
 export function createApplicationPartModule(app: IApplicationPart, builder: IIoCContainerBuilder): IIoCModule {
     return builder
         .configure(x => configureDefaultAppPartServices(app, x))
-        .setup(IApplicationPart,
-            x => ApplicationPartLifecycleHooks.invoke(x, ApplicationPartLifecycleHooks.setup),
-            true)
+        .setup(IApplicationPart, x => ApplicationPartLifecycleHooks.invoke(x, ApplicationPartLifecycleHooks.setup), true)
         .build();
 }
 

@@ -1,0 +1,46 @@
+# @aster-js/app
+
+> Modular, IoC-driven Single Page Application (SPA) framework for TypeScript built on `@aster-js/ioc` and `@aster-js/core` — organizing services, scoped DI containers, routing tables, controllers, and lifecycle hooks into a route-driven hierarchy of `ApplicationPart`s.
+
+## Core Mental Model
+
+- Every `ApplicationPart` wraps a scoped `@aster-js/ioc` `IIoCModule` with its own routing table (`IRoutingTable`), router (`IRouter`), navigation service (`INavigationService`), and lifecycle (`IApplicationPartLifecycle`).
+- `SinglePageApplication.start(name, handler)` bootstraps an IoC kernel, registers `DefaultApplicationConfigureHandler` (initial navigation, `popstate`, `<a>` interception, `IAmbientValues`), builds, starts, and activates the root part.
+- Child parts are registered with `builder.addPart("/:part/*", handler)`, lazily instantiated on first match, reused on re-activation, and deactivated bottom-up when navigating away.
+- Route patterns support static segments, `:param` captures, typed converters (`:+num`, `:!bool`, `:$str`), `<a|b>` enums, `<min..max>` ranges, `<^regex$>` patterns, `?default` optional values, `~/` relative child matching, and trailing `/*` wildcards.
+- Controllers (`@Controller`, `@RoutePath`, `@FromRoute`, `@FromSearch`, `@FromUrl`) return `IRoutingResult` actions (`htmlResult`, `redirectResult`, `openResult`, `partResult`, `aggregateResults`, or custom implementations) to separate routing from rendering.
+
+## Quick Start
+
+```ts
+import {
+    SinglePageApplication,
+    Controller,
+    RoutePath,
+    FromRoute,
+    FromSearch,
+    IRoutingResult,
+    htmlResult
+} from "@aster-js/app";
+
+@Controller("/items")
+class ItemsController {
+    @RoutePath("/:+id?0")
+    show(@FromRoute("id") id: number, @FromSearch("tab") tab?: string): IRoutingResult {
+        return htmlResult(`<h1>Item #${id} (${tab ?? "overview"})</h1>`, "#app");
+    }
+}
+
+const app = await SinglePageApplication.start("MyApp", builder => {
+    builder.addController(ItemsController);
+});
+```
+
+## AI & Master Reference
+
+- [AGENTS.md](./AGENTS.md): Complete, self-contained AI coding-agent reference covering all exported APIs, exact TypeScript signatures, service tokens, `ApplicationPart` hierarchy, `IPartRouteData` vs `IContainerRouteData`, lifecycle hooks, complete route pattern grammar, controllers, `IRoutingResult`, navigation, and common pitfalls.
+
+## Documentation Guides
+
+- [Application Parts & Lifecycle](./doc/application-parts-and-lifecycle.md): `SinglePageApplication.start` vs `create`/`build`, `IApplicationPart` & `IApplicationPartBuilder`, `IAppConfigureHandler`, `@UseConfigureMiddleware`, lifecycle hooks (`setup`, `activated`, `deactivated`), disposable tracking, deactivation cascade, and scoped IoC services.
+- [Routing & Controllers](./doc/routing-and-controllers.md): Complete route pattern grammar, converters and validators, routing handlers, `IContainerRouteData` vs `IPartRouteData`, `IAmbientValues`, controllers, `@FromRoute`/`@FromSearch`/`@FromUrl`, custom parameter decorators, built-in and custom `IRoutingResult`s, and `INavigationService`.

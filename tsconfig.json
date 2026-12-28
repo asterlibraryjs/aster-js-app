@@ -28,7 +28,7 @@
         "skipDefaultLibCheck": true,
         "skipLibCheck": true,
         "rootDir": "src",
-        "outDir": "lib"
+        "outDir": "lib/esm"
     },
     "include": [
         "./src/**/*.ts"

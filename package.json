@@ -2,11 +2,19 @@
   "name": "@aster-js/app",
   "version": "2.3.0",
   "description": "Aster core library part of Aster js library",
-  "main": "./lib/index.js",
-  "types": "./lib/index.d.ts",
+  "main": "./lib/cjs/index.js",
+  "module": "./lib/esm/index.js",
+  "types": "./lib/esm/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/esm/index.d.ts",
+      "module": "./lib/esm/index.js",
+      "default": "./lib/cjs/index.js"
+    }
+  },
   "scripts": {
     "prepublishOnly": "npm run build",
-    "build": "tsc",
+    "build": "tsc && tsc -p tsconfig.cjs.json",
     "demo": "tsc --project samples/spa/tsconfig.json && rollup -c rollup-demo.config.mjs",
     "debug": "tsc --project tests/tsconfig.json && rollup -c && karma start karma.debug.js",
     "test": "tsc --project tests/tsconfig.json && rollup -c && karma start"

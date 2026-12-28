@@ -13,7 +13,7 @@ export class HyperlinkNavigationHandler implements IDisposable {
     constructor(
         @Options(RoutingOptions) private readonly _options: RoutingOptions,
         @IRouter private readonly _router: IRouter,
-        @IAmbientValues  private readonly _ambientValues: IAmbientValues
+        @IAmbientValues private readonly _ambientValues: IAmbientValues
     ) { }
 
     [ApplicationPartLifecycleHooks.setup](): Promise<void> {
@@ -59,7 +59,7 @@ export class HyperlinkNavigationHandler implements IDisposable {
             this._ambientValues.coerceUrl(stateUrl);
             history.pushState({}, title, stateUrl);
         }
-        else if (!this._options.assignLocationForUnhandled) {
+        else if (this._options.assignLocationForUnhandled) {
             location.assign(url);
         }
     }
