@@ -1,6 +1,6 @@
 {
   "name": "@aster-js/app",
-  "version": "2.2.5",
+  "version": "2.3.0",
   "description": "Aster core library part of Aster js library",
   "main": "./lib/cjs/index.js",
   "module": "./lib/esm/index.js",
