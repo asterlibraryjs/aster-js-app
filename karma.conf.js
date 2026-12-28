@@ -1,8 +1,13 @@
 const process = require("process");
-const puppeteer = require("puppeteer");
 
 module.exports = function (config) {
-    process.env.CHROME_BIN = puppeteer.executablePath();
+    if (!process.env.CHROME_BIN) {
+        try {
+            process.env.CHROME_BIN = require("puppeteer").executablePath();
+        } catch {
+            process.env.CHROME_BIN = "chromium";
+        }
+    }
     config.set({
         frameworks: ["mocha", "chai", "sinon"],
         files: [
