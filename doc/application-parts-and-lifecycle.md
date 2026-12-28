@@ -2,7 +2,40 @@
 
 This guide explains how `@aster-js/app` structures an application as a tree of scoped `ApplicationPart` containers, how to configure parts with `IAppConfigureHandler` and middleware, how lifecycle hooks and disposable cleanup work, and how scoped IoC services interact across parent and child parts.
 
-![Application Part Routing](./application-part-routing.svg)
+```mermaid
+flowchart TD
+    subgraph SPA["SinglePageApplication (Root ApplicationPart)"]
+        K["IoCKernel — Core services (logger, clock)"]
+        M0["IoCModule — App custom services"]
+        R0{"Router"}
+        K -.-> M0
+        M0 --> R0
+    end
+
+    subgraph P1["ApplicationPart"]
+        M1["IoCModule"] --> R1{"Router"}
+        R1 -->|"~/do-stuff"| A1["Action / Controller"]
+    end
+
+    subgraph P2["ApplicationPart"]
+        M2["IoCModule"] --> R2{"Router"}
+    end
+
+    subgraph P2A["Child ApplicationPart"]
+        M2A["IoCModule"] --> R2A{"Router"}
+        R2A -->|"~/do-stuff"| A2A["Action / Controller"]
+    end
+
+    subgraph P2B["Child ApplicationPart"]
+        M2B["IoCModule"] --> R2B{"Router"}
+        R2B -->|"~/do-stuff"| A2B["Action / Controller"]
+    end
+
+    R0 -->|"/:part/*"| P1
+    R0 -->|"/:part/*"| P2
+    R2 -->|"~/:part/*"| P2A
+    R2 -->|"~/:part/*"| P2B
+```
 
 ---
 
