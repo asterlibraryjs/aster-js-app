@@ -31,6 +31,6 @@ class OpenResult implements IRoutingResult {
 
     async exec(app: IApplicationPart): Promise<void> {
         const features = Object.entries(this.features).map(([key, value]) => `${key}=${value}`).join(",");
-        window.open(this._url, "_self")
+        window.open(this._url, this._target, features || undefined
     }
 }
